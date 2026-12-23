@@ -11,17 +11,19 @@ Gambar sampul belum ada: pilih/unggah sendiri.
 | # | Tanggal terbit | Judul | Kategori | Untuk pembaca |
 |---|---|---|---|---|
 | 1 | Rabu, 16 Sep 2026 | Mitra Adalah Keluarga | Bisnis dari Rumah | Calon mitra |
-| 2 | Rabu, 23 Sep 2026 | 5 Minute Rules: Lawan Kebiasaan Menunda | Gaya Hidup & Rumah Tangga | Konsumen |
-| 3 | Rabu, 30 Sep 2026 | Merasa Memiliki: Jadilah Pemilik Usahamu | Bisnis dari Rumah | Calon mitra |
+| 2 | Rabu, 29 Apr 2026 | 5 Minute Rules: Lawan Kebiasaan Menunda | Gaya Hidup & Rumah Tangga | Konsumen |
+| 3 | Rabu, 13 Mei 2026 | Merasa Memiliki: Jadilah Pemilik Usahamu | Bisnis dari Rumah | Calon mitra |
 | 4 | Rabu, 7 Okt 2026 | DREAM: Lima Kunci Mewujudkan Impian (Bagian 1) | Bisnis dari Rumah | Calon mitra |
-| 5 | Rabu, 14 Okt 2026 | Ikhtiar Menebus Dosa | Kisah & Hikmah | Konsumen |
-| 6 | Rabu, 21 Okt 2026 | Simplicity: Belajar Bisnis Lewat Singkatan | Bisnis dari Rumah | Calon mitra |
+| 5 | Rabu, 5 Agu 2026 | Ikhtiar Menebus Dosa | Kisah & Hikmah | Konsumen |
+| 6 | Rabu, 16 Apr 2025 | Simplicity: Belajar Bisnis Lewat Singkatan | Bisnis dari Rumah | Calon mitra |
 | 7 | Rabu, 28 Okt 2026 | Berani Presentasi Tatap Muka: Menguatkan Mindset | Bisnis dari Rumah | Calon mitra |
-| 8 | Rabu, 4 Nov 2026 | Ilmu Thaif: Tidak Ada Kebaikan yang Sia-sia | Kisah & Hikmah | Konsumen |
-| 9 | Rabu, 18 Nov 2026 | Ketika Calon Pembeli Batal | Bisnis dari Rumah | Calon mitra |
+| 8 | Rabu, 21 Jan 2026 | Ilmu Thaif: Tidak Ada Kebaikan yang Sia-sia | Kisah & Hikmah | Konsumen |
+| 9 | Rabu, 11 Des 2024 | Ketika Calon Pembeli Batal | Bisnis dari Rumah | Calon mitra |
 | 10 | Rabu, 25 Nov 2026 | Hikmah Mempunyai Guru | Kisah & Hikmah | Konsumen |
-| 11 | Rabu, 2 Des 2026 | Karies Gigi: Kenali dan Cegah | Hidup Sehat | Konsumen |
-| 12 | Rabu, 9 Des 2026 | Ketika Down, Begini Cara Bangkit | Kisah & Hikmah | Konsumen |
+| 11 | Rabu, 4 Des 2024 | Karies Gigi: Kenali dan Cegah | Hidup Sehat | Konsumen |
+| 12 | Rabu, 30 Jul 2025 | Ketika Down, Begini Cara Bangkit | Kisah & Hikmah | Konsumen |
+
+Tanggal terbit memakai **tanggal posting pertama** tiap tulisan (bukan tanggal repost).
 
 Tidak dimasukkan: 16 Des 2026 ("Ikhtiar Menebus Dosa") dan 23 Des 2026 ("Ilmu Thaif") karena isinya sama persis dengan
 tulisan 14 Okt dan 4 Nov (diposting ulang). Tulisan 11 Nov (#SkripDicuekin) tidak bertanda tangan Akbar Tila, jadi dilewati.
@@ -80,7 +82,7 @@ Terus semangat dan saling mendoakan ya,
 
 ## 2. 5 Minute Rules: Lawan Kebiasaan Menunda
 
-- **Tanggal terbit:** 2026-09-23
+- **Tanggal terbit:** 2026-04-29
 - **Kategori:** Gaya Hidup & Rumah Tangga
 - **Untuk pembaca:** Konsumen
 - **Ringkasan:** Menunda itu menumpuk. Empat langkah sederhana "5 Minute Rules" untuk mulai mengerjakan hal yang selama ini kita tunda, cukup lima menit.
@@ -124,7 +126,7 @@ Salam semangat,
 
 ## 3. Merasa Memiliki: Jadilah Pemilik Usahamu
 
-- **Tanggal terbit:** 2026-09-30
+- **Tanggal terbit:** 2026-05-13
 - **Kategori:** Bisnis dari Rumah
 - **Untuk pembaca:** Calon mitra
 - **Ringkasan:** Pedagang toko kelontong berkata "ini toko saya" dengan percaya diri. Bagaimana kalau kita pun merasa sebagai pemilik usaha sendiri?
@@ -208,7 +210,7 @@ Terus semangat dan saling mendoakan ya,
 
 ## 5. Ikhtiar Menebus Dosa
 
-- **Tanggal terbit:** 2026-10-14
+- **Tanggal terbit:** 2026-08-05
 - **Kategori:** Kisah & Hikmah
 - **Untuk pembaca:** Konsumen
 - **Ringkasan:** Lelah mencari nafkah dengan jujur bisa menjadi jalan terampuninya dosa. Daftar ikhtiar "langit" dan "bumi" yang bisa kita kerjakan setiap hari.
@@ -282,7 +284,7 @@ Terus semangat dan saling mendoakan ya,
 
 ## 6. Simplicity: Belajar Bisnis Lewat Singkatan
 
-- **Tanggal terbit:** 2026-10-21
+- **Tanggal terbit:** 2025-04-16
 - **Kategori:** Bisnis dari Rumah
 - **Untuk pembaca:** Calon mitra
 - **Ringkasan:** Ilmu yang banyak jadi mudah diingat lewat singkatan. Kenalan dengan 3A, 5S, MEMOMAMAMU, MKF, 3M, dan LOPS, rumus sederhana yang kami pakai setiap hari.
@@ -408,7 +410,7 @@ Terus semangat dan saling mendoakan ya,
 
 ## 8. Ilmu Thaif: Tidak Ada Kebaikan yang Sia-sia
 
-- **Tanggal terbit:** 2026-11-04
+- **Tanggal terbit:** 2026-01-21
 - **Kategori:** Kisah & Hikmah
 - **Untuk pembaca:** Konsumen
 - **Ringkasan:** Dari peristiwa Thaif, kita belajar bahwa setiap kebaikan pasti berbalas, walau hasilnya tidak langsung terlihat. Hikmah untuk siapa pun yang sedang berjuang.
@@ -456,7 +458,7 @@ Terus semangat dan saling mendoakan ya,
 
 ## 9. Ketika Calon Pembeli Batal
 
-- **Tanggal terbit:** 2026-11-18
+- **Tanggal terbit:** 2024-12-11
 - **Kategori:** Bisnis dari Rumah
 - **Untuk pembaca:** Calon mitra
 - **Ringkasan:** Sudah deal tapi batal beli? Empat sikap dari Pak Ippho Santosa untuk menghadapi calon pembeli yang tidak jadi membeli, lengkap dengan hadits tentang lapang hati dalam berdagang.
@@ -535,7 +537,7 @@ Semoga Allah senantiasa melindungi beliau sekeluarga, memudahkan beliau meluaska
 
 ## 11. Karies Gigi: Kenali dan Cegah
 
-- **Tanggal terbit:** 2026-12-02
+- **Tanggal terbit:** 2024-12-04
 - **Kategori:** Hidup Sehat
 - **Untuk pembaca:** Konsumen
 - **Ringkasan:** Gigi berlubang bermula dari hal sederhana: gula, plak, dan malas sikat gigi. Kenali tahapannya dan cara mencegahnya, berdasarkan materi drg. Nurus Sa'adah.
@@ -597,7 +599,7 @@ Terus semangat dan saling mendoakan ya,
 
 ## 12. Ketika Down, Begini Cara Bangkit
 
-- **Tanggal terbit:** 2026-12-09
+- **Tanggal terbit:** 2025-07-30
 - **Kategori:** Kisah & Hikmah
 - **Untuk pembaca:** Konsumen
 - **Ringkasan:** Merasa down itu manusiawi. Tiga tips dari Ustadz Hilman Fauzi untuk bangkit: banyak bersyukur, tidak membandingkan hidup, dan fokus pada kelebihan.
