@@ -207,6 +207,8 @@ tulisan yang muncul sebagai filter.
 "Untuk pembaca" (konsumen / calon mitra) tetap ada, tetapi sekarang hanya menentukan **ajakan di akhir artikel**
 (ke WhatsApp atau ke program mitra); kategori yang menentukan label dan filter.
 
+**Isi awal 34 tulisan lama:** jalankan `supabase/migrations/20261224_catatan_tila_34_tulisan.sql` di Supabase → SQL Editor (aman diulang; judul yang sudah ada dilewati). Semua langsung tayang dengan tanggal aslinya; ganti `'published'` menjadi `'draft'` di file itu bila ingin meninjau dulu di `/admin`.
+
 **Setup:** jalankan `supabase/migrations/20261121_kategori_artikel.sql` di Supabase → SQL Editor. SQL ini juga
 memetakan tulisan yang sudah ada (4 kisah Tila → Kisah & Hikmah, Goodie Bag → Gaya Hidup & Rumah Tangga).
 Sebelum SQL dijalankan website tetap normal (kategori diturunkan dari "untuk pembaca").
