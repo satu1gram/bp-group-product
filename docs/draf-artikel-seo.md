@@ -11,7 +11,7 @@ Takaran sengaja tidak ditulis karena sumber di internet saling berbeda.
 
 - **Judul:** Apa Itu British Propolis? Kandungan, Manfaat, dan Cara Minumnya
 - **Slug:** `apa-itu-british-propolis`
-- **Kategori:** Tentang Produk
+- **Kategori:** Mengenal Produk
 - **Untuk pembaca:** Konsumen
 - **Ringkasan:** British Propolis adalah propolis cair dalam botol tetes 6 ml yang terdaftar di BPOM sebagai obat tradisional. Kenali kandungan, manfaat, dan cara minumnya.
 
@@ -97,7 +97,7 @@ Ceritakan saja kebutuhannya lewat WhatsApp. Bertanya dulu gratis, tidak harus me
 
 - **Judul:** British Propolis Obat Apa? Ini Penjelasan yang Benar
 - **Slug:** `british-propolis-obat-apa`
-- **Kategori:** Tentang Produk
+- **Kategori:** Mengenal Produk
 - **Untuk pembaca:** Konsumen
 - **Ringkasan:** British Propolis bukan obat untuk menyembuhkan penyakit tertentu. Ini obat tradisional untuk membantu memelihara daya tahan tubuh. Begini cara memahaminya.
 
