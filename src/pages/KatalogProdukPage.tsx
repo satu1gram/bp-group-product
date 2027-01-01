@@ -388,7 +388,7 @@ export default function KatalogProdukPage() {
                                                         )}
                                                         <div className="inline-reco-price">{product.price}</div>
                                                     </div>
-                                                    <a href={getWaLink(waMsg, 'K-AI')} target="_blank" rel="noopener noreferrer"
+                                                    <a href={getWaLink(waMsg, 'K-AI')} data-wa-item={product.name} target="_blank" rel="noopener noreferrer"
                                                         className="inline-reco-wa-btn">
                                                         <WaIcon size={16} />
                                                         <span>Pesan</span>
@@ -672,7 +672,7 @@ export default function KatalogProdukPage() {
                                                             )}
                                                         </div>
                                                     )}
-                                                    <a href={getWaLink(waMsg, 'K-PRODUK')} target="_blank" rel="noopener noreferrer"
+                                                    <a href={getWaLink(waMsg, 'K-PRODUK')} data-wa-item={product.name} target="_blank" rel="noopener noreferrer"
                                                         className="btn-cta-wa" style={{ width: '100%', justifyContent: 'center' }}>
                                                         <span className="material-symbols-rounded" style={{ marginRight: '8px' }}>chat_bubble</span>
                                                         Pesan Sekarang via WA

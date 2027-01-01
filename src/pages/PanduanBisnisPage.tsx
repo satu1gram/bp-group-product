@@ -4,7 +4,7 @@ import { SiteLayout, Breadcrumbs } from "@/components/site/SiteLayout";
 import { WaIcon } from "@/components/site/WaIcon";
 import { ShareBar } from "@/components/site/ShareBar";
 import { PANDUAN_BISNIS } from "@/data/panduanBisnis";
-import { trackEvent } from "@/lib/analytics";
+import { tagWaLink, trackEvent } from "@/lib/analytics";
 import { normalizeWhatsapp, submitLead } from "@/lib/leads";
 import { Seo } from "@/lib/seo";
 import { getWaLink } from "@/lib/site";
@@ -67,7 +67,7 @@ export default function PanduanBisnisPage() {
         if (redirectIn <= 0) {
             setRedirectIn(null);
             trackEvent("lead_whatsapp_redirect", { lead_source: "panduan-bisnis" });
-            window.location.href = waAfter;
+            window.location.href = tagWaLink(waAfter).href;
             return;
         }
         const t = window.setTimeout(() => setRedirectIn((n) => (n === null ? null : n - 1)), 1000);

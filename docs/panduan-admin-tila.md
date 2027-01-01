@@ -235,8 +235,9 @@ Huruf depan menunjukkan niat: **K-** = calon pembeli, **M-** = calon mitra.
 | M-JEMBATAN / M-BERANDA | Kartu "Suka produknya?" dan bagian bisnis di beranda |
 | M-MITRA / M-PAKET / M-FORM | Halaman /mitra, tombol paket, setelah isi formulir panduan |
 
-Saran: buat lembar rekap sederhana (tanggal, kode, closing ya/tidak, nilai order, waktu balas pertama).
-Setelah 2–4 minggu, terlihat tombol mana yang paling banyak menghasilkan order dan mitra.
+Kode lain: K-PROMO (halaman promo), M-KISAH (kisah mitra), K-LAIN / M-LAIN (tombol tanpa kode).
+
+Setelah kode ada tanda # dan 5 huruf/angka unik, misalnya `[K-HERO #7F3KQ]`. Dipakai untuk mencatat closing (bagian N).
 
 ## M. Mengaktifkan statistik (gratis)
 
@@ -246,3 +247,28 @@ Setelah 2–4 minggu, terlihat tombol mana yang paling banyak menghasilkan order
 
 Event yang terkirim: `click_whatsapp` (dengan `intent` beli/mitra dan `cta_location`), `hero_pilih_produk`,
 `partner_cta_click`, `scroll_depth` (25/50/75/90%), `click_marketplace`, `generate_lead`, `ai_consultation`.
+
+Di GA4, buka Admin → Events, lalu tandai `click_whatsapp` dan `generate_lead` sebagai **key event**.
+Isi pesan WhatsApp tidak dikirim ke Google karena bisa memuat nama atau keluhan.
+
+## N. Laporan: mencatat closing
+
+**Setup sekali:** jalankan `supabase/migrations/20270101_laporan_closing.sql` di Supabase → SQL Editor.
+Tab ini berjalan tanpa Google Analytics.
+
+**Setiap ada closing** (±10 detik):
+1. Lihat kode di akhir chat pertama pembeli, misalnya `[K-HERO #7F3KQ]`.
+2. Buka `/admin` → **Laporan**, ketik `7F3KQ`.
+3. Ubah status menjadi **Closing**, isi nilai order, Simpan.
+
+Kode dihapus pembeli, atau closing lama? Pakai **Catat closing tanpa kode #**.
+
+**Link untuk bio, status, dan iklan** sebaiknya diberi penanda agar sumbernya terbaca:
+- Bio Instagram: `https://katalog.mitrabp.biz.id/?utm_source=instagram&utm_medium=bio`
+- Status WhatsApp: `https://katalog.mitrabp.biz.id/?utm_source=status-wa&utm_medium=status`
+- Iklan Meta: `https://katalog.mitrabp.biz.id/?utm_source=facebook&utm_medium=iklan&utm_campaign=nama-iklan`
+
+**Yang perlu diketahui**
+- Perangkat yang pernah login admin tidak dihitung. Untuk mencoba, pakai HP lain atau jendela samaran.
+- Satu pengunjung = satu kunjungan di satu tab. Klik WhatsApp dihitung per pengunjung, bukan per ketukan.
+- Closing masuk ke tanggal kliknya, bukan tanggal bayarnya.

@@ -61,7 +61,7 @@ export default function PromoPage() {
                                                 <p>{p.terms}</p>
                                             </details>
                                         )}
-                                        <a href={getWaLink(waText)} target="_blank" rel="noopener noreferrer" className="site-btn-wa promo-wa-btn">
+                                        <a href={getWaLink(waText, "K-PROMO")} data-wa-item={p.title} target="_blank" rel="noopener noreferrer" className="site-btn-wa promo-wa-btn">
                                             <WaIcon size={18} /> Ambil Promo via WhatsApp
                                         </a>
                                     </div>
@@ -74,7 +74,7 @@ export default function PromoPage() {
                         <span className="material-symbols-rounded" aria-hidden="true">notifications_active</span>
                         <h2>Program baru segera hadir</h2>
                         <p>Mau dikabari duluan saat promo baru dibuka? Kirim pesan <strong>INFO PROMO</strong> ke WhatsApp Mbak Tila.</p>
-                        <a href={getWaLink("INFO PROMO")} target="_blank" rel="noopener noreferrer" className="site-btn-wa">
+                        <a href={getWaLink("INFO PROMO", "K-PROMO")} target="_blank" rel="noopener noreferrer" className="site-btn-wa">
                             <WaIcon size={18} /> Kabari Saya
                         </a>
                     </div>

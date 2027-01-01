@@ -24,6 +24,8 @@ import {
     slugify,
 } from "@/lib/content";
 import { formatTanggal, todayJakarta } from "@/lib/site";
+import { LaporanTab } from "@/components/admin/LaporanTab";
+import { markInternal } from "@/lib/funnel";
 import { LEAD_COLUMNS, LEAD_STATUS_LABEL, type Lead, type LeadStatus } from "@/lib/leads";
 
 // Tabel baru belum ada di tipe Supabase hasil generate → akses tanpa tipe ketat
@@ -698,7 +700,7 @@ export default function AdminPage() {
     const [session, setSession] = useState<Session | null>(null);
     const [ready, setReady] = useState(false);
     const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
-    const [tab, setTab] = useState<"artikel" | "promo" | "kontak">("artikel");
+    const [tab, setTab] = useState<"artikel" | "promo" | "kontak" | "laporan">("artikel");
 
     useEffect(() => {
         if (!supabase) { setReady(true); return; }
@@ -718,6 +720,9 @@ export default function AdminPage() {
             setIsAdmin(Boolean(res.data));
         })();
     }, [session]);
+
+    // Kunjungan dari perangkat admin tidak ikut dihitung di laporan
+    useEffect(() => { if (isAdmin) markInternal(); }, [isAdmin]);
 
     let body;
     if (!ready) body = <p>Memuat…</p>;
@@ -741,12 +746,13 @@ export default function AdminPage() {
                         <button type="button" className="site-btn-outline" onClick={() => supabase.auth.signOut()}>Keluar</button>
                     </div>
                 </div>
-                <div className="adm-tabs" role="tablist">
+                <div className="adm-tabs" role="tablist" style={{ flexWrap: "wrap" }}>
                     <button type="button" role="tab" aria-selected={tab === "artikel"} className={`cfc-chip ${tab === "artikel" ? "active" : ""}`} onClick={() => setTab("artikel")}>Catatan Tila</button>
                     <button type="button" role="tab" aria-selected={tab === "promo"} className={`cfc-chip ${tab === "promo" ? "active" : ""}`} onClick={() => setTab("promo")}>Promo</button>
+                    <button type="button" role="tab" aria-selected={tab === "laporan"} className={`cfc-chip ${tab === "laporan" ? "active" : ""}`} onClick={() => setTab("laporan")}>Laporan</button>
                     <button type="button" role="tab" aria-selected={tab === "kontak"} className={`cfc-chip ${tab === "kontak" ? "active" : ""}`} onClick={() => setTab("kontak")}>Kontak Masuk</button>
                 </div>
-                {tab === "artikel" ? <ArticlesTab /> : tab === "promo" ? <PromosTab /> : <LeadsTab />}
+                {tab === "artikel" ? <ArticlesTab /> : tab === "promo" ? <PromosTab /> : tab === "laporan" ? <LaporanTab /> : <LeadsTab />}
             </>
         );
     }

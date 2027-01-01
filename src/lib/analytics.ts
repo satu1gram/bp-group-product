@@ -5,6 +5,9 @@
 // Atur di Cloudflare: Settings → Variables and Secrets (build), lalu deploy ulang.
 // ============================================================
 
+import { isInternal, recordWaClick, startVisit, WA_CODE_RE, withRef } from "./funnel";
+import { WA_NUMBER } from "./site";
+
 type GtagParams = Record<string, string | number | boolean | undefined>;
 
 declare global {
@@ -31,30 +34,41 @@ function linkText(link: HTMLAnchorElement): string {
     return (clone.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
 }
 
-/** Klik link wa.me di mana pun di halaman → event `click_whatsapp`. */
+/**
+ * Siapkan link WhatsApp tepat sebelum dibuka: catat klik, lalu tempel kode unik di akhir pesan
+ * (mis. `[K-HERO #7F3KQ]`) agar closing bisa dicocokkan di /admin → Laporan.
+ */
+export function tagWaLink(href: string, item: string | null = null): { href: string; code: string; intent: "beli" | "mitra" } {
+    const url = new URL(href);
+    const message = url.searchParams.get("text") ?? "";
+    const code = message.match(WA_CODE_RE)?.[1]
+        ?? (/mitra|bisnis|reseller|agen|paket/i.test(message) ? "M-LAIN" : "K-LAIN");
+    const ref = recordWaClick(code, item);
+    return {
+        href: `${url.origin}${url.pathname}?text=${encodeURIComponent(withRef(message, code, ref))}`,
+        code,
+        intent: code.startsWith("M-") ? "mitra" : "beli",
+    };
+}
+
+/** Klik link WhatsApp Mbak Tila di mana pun di halaman → event `click_whatsapp`. */
 function handleDocumentClick(e: MouseEvent): void {
     const target = e.target as HTMLElement | null;
-    const link = target?.closest?.("a[href*='wa.me']") as HTMLAnchorElement | null;
-    if (!link) return;
+    // Hanya nomor Mbak Tila: tombol "bagikan ke WhatsApp" bukan klik order
+    const link = target?.closest?.(`a[href*='wa.me/${WA_NUMBER}']`) as HTMLAnchorElement | null;
+    if (!link || location.pathname.startsWith("/admin")) return;
 
-    let message = "";
-    try {
-        message = new URL(link.href).searchParams.get("text") ?? "";
-    } catch {
-        /* abaikan URL tidak valid */
-    }
+    const item = (link.closest("[data-wa-item]") as HTMLElement | null)?.dataset.waItem ?? null;
+    const tagged = tagWaLink(link.href, item);
+    link.href = tagged.href;
 
-    const code = message.match(/\[([KM]-[A-Z-]+)\]\s*$/)?.[1];
-    const intent = code ? (code.startsWith("M-") ? "mitra" : "beli")
-        : /mitra|bisnis|reseller|agen|paket/i.test(message) ? "mitra" : "beli";
-
+    // Isi pesan sengaja tidak dikirim: bisa memuat nama atau keluhan pengunjung
     trackEvent("click_whatsapp", {
         section: link.closest("section[id], footer, nav, aside")?.id || link.closest("footer, nav, aside")?.tagName.toLowerCase() || "lainnya",
-        cta_location: (link.closest("[data-cta]") as HTMLElement | null)?.dataset.cta || code || "lainnya",
-        intent,
-        code,
+        cta_location: tagged.code,
+        intent: tagged.intent,
+        item: item ?? undefined,
         link_text: linkText(link),
-        wa_message: message.slice(0, 100),
     });
 }
 
@@ -105,11 +119,12 @@ export function initAnalytics(): void {
             window.dataLayer!.push(arguments);
         };
         window.gtag("js", new Date());
-        window.gtag("config", GA4_ID);
+        window.gtag("config", GA4_ID, isInternal() ? { traffic_type: "internal" } : {});
     }
 
     if (CLARITY_ID) loadClarity(CLARITY_ID);
 
+    startVisit();
     document.addEventListener("click", handleDocumentClick, { capture: true });
     setupScrollDepth();
 }
