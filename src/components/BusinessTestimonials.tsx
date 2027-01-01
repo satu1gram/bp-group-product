@@ -79,7 +79,7 @@ export function BusinessTestimonials() {
     if (context === 'estuning') msg = "Halo Mbak Tila, kisah Ibu Estuning sungguh menyentuh. Saya malu kalau tidak mulai sekarang. Bagaimana cara gabung jadi agen BP?";
     if (context === 'paktamim') msg = "Halo Mbak Tila, saya terinspirasi sukses Pak Tamim yang bisa beli mobil cash. Saya ingin mulai bisnis BP. Caranya bagaimana ya?";
 
-    return `${base}?text=${encodeURIComponent(msg)}`;
+    return `${base}?text=${encodeURIComponent(`${msg} [M-KISAH]`)}`;
   };
 
   return (

@@ -186,7 +186,7 @@ export default function MitraPage() {
                                     <div className="paket-row paket-row-untung"><span>Untung per botol</span><strong>{paket.untung}</strong></div>
                                     <div className="paket-row paket-row-potensi"><span>Jika semua terjual*</span><strong>{paket.potensi}</strong></div>
                                 </div>
-                                <a href={getWaLink(`Halo Mbak Tila, saya tertarik dengan ${paket.nama} (${paket.jumlah}) seharga ${paket.hargaPaket}. Bisa info lebih lanjut?`, "M-PAKET")}
+                                <a href={getWaLink(`Halo Mbak Tila, saya tertarik dengan ${paket.nama} (${paket.jumlah}) seharga ${paket.hargaPaket}. Bisa info lebih lanjut?`, "M-PAKET")} data-wa-item={paket.nama}
                                     target="_blank" rel="noopener noreferrer" className="paket-cta-btn">
                                     <WaIcon size={16} /> Tanya {paket.nama}
                                 </a>

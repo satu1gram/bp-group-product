@@ -126,7 +126,7 @@ export default function ProdukDetailPage() {
                                     )}
                                 </>
                             )}
-                            <div className="pd-cta">
+                            <div className="pd-cta" data-wa-item={product.name}>
                                 <a href={getWaLink(orderMsg, "K-DETAIL")} target="_blank" rel="noopener noreferrer" className="site-btn-wa">
                                     <WaIcon size={18} /> Pesan via WhatsApp
                                 </a>

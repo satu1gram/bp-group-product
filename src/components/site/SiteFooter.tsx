@@ -26,6 +26,9 @@ export function SiteFooter() {
                 Bagian dari Komunitas Bisnis Quantum Millionaire<br />
                 © {new Date().getFullYear()} Katalog British Propolis
             </p>
+            <p className="site-footer-privacy">
+                Situs ini mencatat statistik kunjungan dan klik tombol untuk perbaikan layanan. Statistik ini tidak memuat nama, nomor, atau isi chat Anda.
+            </p>
         </footer>
     );
 }

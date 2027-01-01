@@ -91,7 +91,7 @@ export default function KebutuhanPage() {
                                     <p>{p.description}</p>
                                     <div className="need-product-foot">
                                         <strong>{p.price}</strong>
-                                        <a href={getWaLink(`Halo Mbak Tila, saya mau pesan ${p.name}`, "K-KEBUTUHAN")} target="_blank" rel="noopener noreferrer" className="share-btn share-wa">
+                                        <a href={getWaLink(`Halo Mbak Tila, saya mau pesan ${p.name}`, "K-KEBUTUHAN")} data-wa-item={p.name} target="_blank" rel="noopener noreferrer" className="share-btn share-wa">
                                             <WaIcon size={14} /> Pesan
                                         </a>
                                     </div>
