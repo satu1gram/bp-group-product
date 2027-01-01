@@ -21,6 +21,7 @@ export interface Visit {
 }
 
 const SOURCE_ALIASES: [RegExp, string][] = [
+    [/^gemini(\.google\.|$)/, "gemini"],
     [/(^|\.)google\.|googlequicksearchbox/, "google"],
     [/(^|\.)(facebook|fb)\.|^(fb|facebook|meta)$/, "facebook"],
     [/(^|\.)instagram\.|^(ig|instagram)$/, "instagram"],

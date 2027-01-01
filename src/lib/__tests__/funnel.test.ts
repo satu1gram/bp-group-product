@@ -9,6 +9,8 @@ describe("resolveSource", () => {
         ["", "https://katalog.mitrabp.biz.id/mitra", "langsung"],
         ["", "https://www.google.com/", "google"],
         ["", "android-app://com.google.android.googlequicksearchbox/", "google"],
+        ["", "https://gemini.google.com/", "gemini"],
+        ["", "https://chatgpt.com/", "chatgpt"],
         ["", "https://l.instagram.com/", "instagram"],
         ["?fbclid=x", "", "facebook"],
         ["?gclid=x", "https://www.google.com/", "google-iklan"],
