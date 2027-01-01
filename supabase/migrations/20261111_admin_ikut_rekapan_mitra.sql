@@ -1,3 +1,5 @@
+-- ⚠️ JANGAN DIJALANKAN DULU. Saat ini pengguna bisa mengubah profiles.role miliknya sendiri,
+-- sehingga mitra mana pun bisa menjadikan dirinya admin katalog. Kunci dulu kolom role.
 -- ============================================================
 -- Admin katalog = admin Rekapan Mitra
 -- Katalog & Rekapan Mitra memakai project Supabase yang sama. Akun yang di

@@ -11,9 +11,10 @@ const apiId = parseInt(process.env.TELEGRAM_API_ID || "0");
 const apiHash = process.env.TELEGRAM_API_HASH || "";
 const stringSession = new StringSession(""); // Simpan session di sini jika ingin auto-login kedepannya
 
+// Kunci server: hanya di .env komputer sendiri, jangan pakai awalan VITE_ dan jangan di-commit
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL || "",
-  process.env.VITE_SUPABASE_PUBLISHABLE_KEY || ""
+  process.env.SUPABASE_SERVICE_ROLE_KEY || ""
 );
 
 async function scrape() {
