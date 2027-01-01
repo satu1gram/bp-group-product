@@ -25,8 +25,7 @@ Website sekarang punya:
 ### 2. Akun admin
 
 Akun admin Rekapan Mitra sudah terdaftar sebagai admin katalog, jadi bisa langsung masuk `/admin` dengan
-email & kata sandi yang sama. **Jangan** jalankan `20261111_admin_ikut_rekapan_mitra.sql` sebelum kolom
-`role` di tabel `profiles` dikunci (lihat catatan di file itu).
+email & kata sandi yang sama.
 
 Untuk menambah admin khusus katalog (bukan admin Rekapan Mitra), pakai cara di bawah.
 

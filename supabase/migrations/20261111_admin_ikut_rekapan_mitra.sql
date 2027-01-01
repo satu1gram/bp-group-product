@@ -1,5 +1,5 @@
--- ⚠️ JANGAN DIJALANKAN DULU. Saat ini pengguna bisa mengubah profiles.role miliknya sendiri,
--- sehingga mitra mana pun bisa menjadikan dirinya admin katalog. Kunci dulu kolom role.
+-- Belum dijalankan dan saat ini tidak diperlukan: admin Rekapan Mitra sudah terdaftar di public.admins.
+-- Kolom profiles.role sudah dikunci (rekapanmitra: 20270102000000_lock_profile_role.sql).
 -- ============================================================
 -- Admin katalog = admin Rekapan Mitra
 -- Katalog & Rekapan Mitra memakai project Supabase yang sama. Akun yang di
