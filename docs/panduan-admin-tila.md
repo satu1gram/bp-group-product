@@ -24,9 +24,8 @@ Website sekarang punya:
 
 ### 2. Akun admin
 
-**Cara termudah:** katalog memakai database Supabase yang sama dengan Rekapan Mitra. Jalankan
-`supabase/migrations/20261111_admin_ikut_rekapan_mitra.sql` di SQL Editor, maka **akun yang
-ber-role admin di Rekapan Mitra** bisa langsung masuk `/admin` katalog dengan email & kata sandi yang sama.
+Akun admin Rekapan Mitra sudah terdaftar sebagai admin katalog, jadi bisa langsung masuk `/admin` dengan
+email & kata sandi yang sama.
 
 Untuk menambah admin khusus katalog (bukan admin Rekapan Mitra), pakai cara di bawah.
 
@@ -253,7 +252,7 @@ Isi pesan WhatsApp tidak dikirim ke Google karena bisa memuat nama atau keluhan.
 
 ## N. Laporan: mencatat closing
 
-**Setup sekali:** jalankan `supabase/migrations/20270101_laporan_closing.sql` di Supabase → SQL Editor.
+**Setup:** sudah selesai (`supabase/migrations/20270101_laporan_closing.sql` sudah dijalankan).
 Tab ini berjalan tanpa Google Analytics.
 
 **Setiap ada closing** (±10 detik):

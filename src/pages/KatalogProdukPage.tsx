@@ -4,6 +4,7 @@ import { KATALOG_PRODUCTS } from '@/data/katalogProducts';
 import { TestimoniSection } from '@/components/TestimoniSection';
 import { TestimonialWall } from '@/components/TestimonialWall';
 import { generateAIAdvice, type RAGResult } from '@/lib/geminiRAG';
+import { COMPLAINT_OPTIONS, isDarurat } from '@/lib/konsultasi';
 import { trackEvent } from '@/lib/analytics';
 import { getWaLink, SITE_URL } from '@/lib/site';
 import { Seo } from '@/lib/seo';
@@ -28,12 +29,7 @@ const JUMLAH_KATEGORI = new Set(KATALOG_PRODUCTS.map(p => p.category)).size;
 
 // ─── Konstanta ───────────────────────────────────────────────────────────────
 
-// Pilihan berupa kebutuhan umum (bukan nama penyakit) agar sesuai aturan klaim BPOM.
-const COMPLAINT_OPTIONS = [
-    "Daya Tahan Tubuh", "Nutrisi Anak", "Stamina Harian", "Istirahat Nyaman",
-    "Mata Sering Menatap Layar", "Kurangi Gula", "Badan Pegal", "Fokus Belajar & Kerja",
-    "Musim Pancaroba", "Perawatan Rambut", "Perawatan Kulit", "Parfum & Wangi"
-];
+const TANPA_FILTER: string[] = [];
 
 export const KELUHAN_FILTER_TABS = [
     { key: 'all', label: 'Semua' },
@@ -112,6 +108,8 @@ export default function KatalogProdukPage() {
     const [complaintText, setComplaintText] = useState('');
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [aiResult, setAiResult] = useState<RAGResult | null>(null);
+    const [ditanya, setDitanya] = useState('');
+    const permintaanRef = useRef(0);
     const [expandedTiers, setExpandedTiers] = useState<Set<string>>(new Set());
     const toggleTier = useCallback((id: string) => {
         setExpandedTiers(prev => {
@@ -157,7 +155,7 @@ export default function KatalogProdukPage() {
             ? selectedKeluhan.filter(c => c !== opt)
             : [...selectedKeluhan, opt];
         setSelectedKeluhan(next);
-        const manual = complaintText.split(',').map(p => p.trim()).filter(p => !COMPLAINT_OPTIONS.includes(p));
+        const manual = complaintText.split(',').map(p => p.trim()).filter(p => p && !COMPLAINT_OPTIONS.includes(p));
         setComplaintText([...next, ...manual].join(', '));
     };
 
@@ -166,22 +164,35 @@ export default function KatalogProdukPage() {
         setSelectedKeluhan(COMPLAINT_OPTIONS.filter(opt => val.includes(opt)));
     };
 
+    const resetKonsultasi = () => {
+        permintaanRef.current++;
+        setComplaintText('');
+        setSelectedKeluhan([]);
+        setAiResult(null);
+        setIsAnalyzing(false);
+    };
+
     const handleAnalyze = async () => {
         if (!selectedKeluhan.length && !complaintText.trim()) return;
+        // Jawaban yang datang setelah isian dihapus tidak boleh muncul lagi
+        const permintaan = ++permintaanRef.current;
+        const masihBerlaku = () => permintaan === permintaanRef.current;
         setIsAnalyzing(true);
         setAiResult(null);
+        setDitanya(complaintText.trim());
         trackEvent('ai_consultation', {
             keluhan: selectedKeluhan.join(', ').slice(0, 100),
             pakai_teks: complaintText.trim().length > 0 && complaintText.trim() !== selectedKeluhan.join(', '),
         });
         try {
             const result = await generateAIAdvice(selectedKeluhan, complaintText);
+            if (!masihBerlaku()) return;
             setAiResult(result);
             setTimeout(() => aiResultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
         } catch {
-            setAiResult({ empati: 'Maaf, ada kendala teknis. Tim kami siap membantu via WhatsApp.', edukasi: '', tips_gaya_hidup: [], rekomendasi: [], cta: '' });
+            if (masihBerlaku()) setAiResult({ empati: 'Maaf, ada kendala teknis. Tim kami siap membantu via WhatsApp.', edukasi: '', tips_gaya_hidup: [], rekomendasi: [], cta: '' });
         } finally {
-            setIsAnalyzing(false);
+            if (masihBerlaku()) setIsAnalyzing(false);
         }
     };
 
@@ -298,6 +309,13 @@ export default function KatalogProdukPage() {
                             rows={3}
                         />
 
+                        {(complaintText || selectedKeluhan.length > 0) && (
+                            <button type="button" className="btn-hapus-isian" onClick={resetKonsultasi}>
+                                <span className="material-symbols-rounded" aria-hidden="true">close</span>
+                                Hapus isian
+                            </button>
+                        )}
+
                         <button type="button" className="btn-analyze"
                             onClick={handleAnalyze}
                             disabled={isAnalyzing || (!selectedKeluhan.length && !complaintText.trim())}
@@ -364,15 +382,15 @@ export default function KatalogProdukPage() {
                                         <span className="material-symbols-rounded">medication</span>
                                         <div>
                                             <div className="inline-reco-title">Produk yang Cocok untuk Kamu</div>
-                                            <div className="inline-reco-sub">Dipilih AI berdasarkan keluhanmu</div>
+                                            <div className="inline-reco-sub">Dipilih sesuai kebutuhanmu</div>
                                         </div>
                                     </div>
                                     <div className="inline-reco-list">
                                         {recommendedProducts.map(product => {
                                             const recoData = aiResult.rekomendasi.find(r =>
-                                                r.name.toLowerCase().includes(product.name.toLowerCase().split(' ')[0].toLowerCase())
+                                                getRecommendedIds([r]).includes(product.id)
                                             );
-                                            const waMsg = `Halo Mbak Tila, saya mau konsultasi/pesan ${product.name} untuk keluhan: ${selectedKeluhan.join(', ')}`;
+                                            const waMsg = `Halo Mbak Tila, saya mau konsultasi/pesan ${product.name} untuk kebutuhan: ${ditanya}`;
                                             return (
                                                 <div key={product.id} className="inline-reco-card">
                                                     <div className={`inline-reco-img card-img-bg-wrap ${product.bgStyle}`}>
@@ -407,26 +425,32 @@ export default function KatalogProdukPage() {
                                 </div>
                             )}
 
+                            {/* Tanpa produk (kondisi medis / belum dikenali): arahkan ke obrolan, kecuali darurat */}
+                            {recommendedProducts.length === 0 && !isDarurat(ditanya) && (
+                                <a href={getWaLink(`Halo Mbak Tila, saya mau tanya dulu soal: ${ditanya}`, 'K-AI')}
+                                    target="_blank" rel="noopener noreferrer" className="btn-analyze btn-tanya-dulu">
+                                    <WaIcon size={18} />
+                                    Tanya Mbak Tila Dulu
+                                </a>
+                            )}
+
                             {/* ── Testimoni Terkait ── */}
-                            <div className="inline-testimoni-section">
+                            {!!aiResult.testimonials?.length && <div className="inline-testimoni-section">
                                 <div className="inline-section-header">
                                     <span className="material-symbols-rounded">format_quote</span>
                                     <div>
                                         <div className="inline-section-title">Cerita Nyata dari Pengguna</div>
                                         <div className="inline-section-sub">
-                                            {selectedKeluhan.length > 0
-                                                ? `Testimoni untuk keluhan: ${selectedKeluhan.join(', ')}`
-                                                : 'Testimoni pilihan dari pelanggan kami'
-                                            }
+                                            Pengalaman pribadi, hasil setiap orang bisa berbeda
                                         </div>
                                     </div>
                                 </div>
                                 <TestimoniSection 
-                                    activeKeluhan={selectedKeluhan} 
+                                    activeKeluhan={TANPA_FILTER} 
                                     compact={true} 
                                     externalData={aiResult.testimonials}
                                 />
-                            </div>
+                            </div>}
 
                             <p className="health-disclaimer">
                                 Rekomendasi ini bersifat informasi umum, bukan diagnosis atau pengganti saran dokter.
